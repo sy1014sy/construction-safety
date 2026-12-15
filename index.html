@@ -39,29 +39,14 @@
         }
     </script>
     <style>
-        /* 커스텀 스크롤바 및 인쇄 스타일 */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            #printable-doc-area, #printable-doc-area * {
-                visibility: visible;
-            }
+            body * { visibility: hidden; }
+            #printable-doc-area, #printable-doc-area * { visibility: visible; }
             #printable-doc-area {
                 position: absolute;
                 left: 0;
@@ -70,9 +55,7 @@
                 padding: 20px;
                 background: white;
             }
-            .no-print {
-                display: none !important;
-            }
+            .no-print { display: none !important; }
         }
     </style>
 </head>
@@ -112,7 +95,6 @@
 
     <!-- 히어로 & 검색 섹션 -->
     <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white py-10 sm:py-14 relative overflow-hidden">
-        <!-- 배경 장식 패턴 -->
         <div class="absolute inset-0 opacity-10 pointer-events-none">
             <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -165,7 +147,6 @@
         <!-- 대시보드 요약 & 점검 트래커 바 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <!-- 왼쪽: 설명 및 진행률 바 -->
                 <div class="flex-1">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-2">
@@ -184,7 +165,6 @@
                     </div>
                 </div>
 
-                <!-- 오른쪽: 주기별 완료 요약 뱃지 & 필터 토글 -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-100 lg:pl-6">
                     <button id="filter-incomplete-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors">
                         <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
@@ -227,10 +207,8 @@
             </button>
         </div>
 
-        <!-- 서류 목록 컨테이너 (카테고리별 섹션 렌더링) -->
-        <div id="documents-container" class="space-y-10">
-            <!-- JavaScript로 동적 렌더링됩니다 -->
-        </div>
+        <!-- 서류 목록 컨테이너 -->
+        <div id="documents-container" class="space-y-10"></div>
 
         <!-- 검색 결과 없음 안내 -->
         <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
@@ -261,7 +239,6 @@
 
     <!-- 서류 미리보기 및 작성/다운로드 모달 -->
     <div id="doc-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <!-- 배경 오버레이 -->
         <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
 
         <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
@@ -280,9 +257,8 @@
                     </button>
                 </div>
 
-                <!-- 모달 본문 (인쇄 가능한 양식 미리보기 영역) -->
+                <!-- 모달 본문 -->
                 <div class="p-6 max-h-[72vh] overflow-y-auto bg-slate-100/70">
-                    <!-- 실제 문서 A4 느낌의 시트 -->
                     <div id="printable-doc-area" class="bg-white border border-slate-300 shadow-sm rounded-lg p-6 sm:p-8 max-w-3xl mx-auto text-slate-900">
                         <!-- 문서 상단 결재란 & 타이틀 -->
                         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-slate-800 pb-4 mb-6 gap-4">
@@ -291,7 +267,6 @@
                                 <h2 id="doc-sheet-title" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">작업전 안전점검회의(TBM) 일지</h2>
                                 <p id="doc-law-ref" class="text-xs text-brand-700 font-medium mt-1">관련근거: 산업안전보건법 제64조</p>
                             </div>
-                            <!-- 결재란 표 -->
                             <table class="border-collapse border border-slate-400 text-xs text-center shrink-0">
                                 <thead>
                                     <tr class="bg-slate-100">
@@ -311,7 +286,7 @@
                             </table>
                         </div>
 
-                        <!-- 기본 현장 입력 필드 (인터랙티브 작성 가능) -->
+                        <!-- 기본 현장 입력 필드 -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm">
                             <div class="flex items-center border border-slate-300 rounded overflow-hidden">
                                 <span class="bg-slate-100 px-3 py-2 font-semibold text-slate-700 w-28 shrink-0 border-r border-slate-300">현장명</span>
@@ -331,7 +306,7 @@
                             </div>
                         </div>
 
-                        <!-- 서류별 핵심 점검 항목 테이블 (동적 삽입) -->
+                        <!-- 서류별 핵심 점검 항목 테이블 -->
                         <div class="mb-6">
                             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
                                 <span class="w-1.5 h-4 bg-brand-600 rounded-sm inline-block"></span>
@@ -346,9 +321,7 @@
                                             <th class="border border-slate-400 px-2 py-2 w-24 text-center">점검결과</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="doc-checklist-tbody">
-                                        <!-- JS 동적 삽입 -->
-                                    </tbody>
+                                    <tbody id="doc-checklist-tbody"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -391,7 +364,6 @@
 
     <!-- JavaScript 애플리케이션 로직 -->
     <script>
-        // 1. 건설안전관리 서류 데이터베이스 (4개 주기 분류, 총 17종)
         const SAFETY_DOCUMENTS = [
             // [1] 일일안전서류 (Daily)
             {
@@ -708,7 +680,6 @@
             }
         ];
 
-        // 2. 애플리케이션 상태 관리
         let state = {
             selectedCategory: 'all',
             searchQuery: '',
@@ -717,7 +688,6 @@
             activeModalDocId: null
         };
 
-        // 3. DOM 요소 캐싱
         const documentsContainer = document.getElementById('documents-container');
         const emptyState = document.getElementById('empty-state');
         const searchInput = document.getElementById('search-input');
@@ -727,12 +697,10 @@
         const resetTrackerBtn = document.getElementById('reset-tracker-btn');
         const emptyResetBtn = document.getElementById('empty-reset-btn');
 
-        // 트래커 UI 요소
         const headerProgressText = document.getElementById('header-progress-text');
         const trackerFraction = document.getElementById('tracker-fraction');
         const trackerProgressBar = document.getElementById('tracker-progress-bar');
 
-        // 모달 UI 요소
         const docModal = document.getElementById('doc-modal');
         const modalBackdrop = document.getElementById('modal-backdrop');
         const closeModalBtn = document.getElementById('close-modal-btn');
@@ -748,21 +716,15 @@
         const modalPrintBtn = document.getElementById('modal-print-btn');
         const modalDownloadBtn = document.getElementById('modal-download-btn');
 
-        // 4. 헬퍼 함수: 배지 스타일 반환
         function getBadgeStyle(type) {
             switch (type) {
-                case 'required':
-                    return 'bg-blue-50 text-blue-700 border-blue-200';
-                case 'legal':
-                    return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-                case 'recommended':
-                    return 'bg-sky-50 text-sky-700 border-sky-200';
-                default:
-                    return 'bg-slate-100 text-slate-700 border-slate-200';
+                case 'required': return 'bg-blue-50 text-blue-700 border-blue-200';
+                case 'legal': return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                case 'recommended': return 'bg-sky-50 text-sky-700 border-sky-200';
+                default: return 'bg-slate-100 text-slate-700 border-slate-200';
             }
         }
 
-        // 5. 헬퍼 함수: 카테고리 메타 정보
         const CATEGORY_META = {
             daily: {
                 title: '1. 일일안전서류',
@@ -790,7 +752,6 @@
             }
         };
 
-        // 6. 토스트 알림 표시
         function showToast(message, type = 'info') {
             const toastContainer = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -805,19 +766,16 @@
             toastContainer.appendChild(toast);
             lucide.createIcons({ root: toast });
 
-            // 애니메이션 진입
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-2', 'opacity-0');
             });
 
-            // 2.8초 후 제거
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
             }, 2800);
         }
 
-        // 7. 완료 상태 토글 및 저장
         function toggleDocumentComplete(docId, forceState = null) {
             const isCurrentlyCompleted = state.completedIds.includes(docId);
             const nextState = forceState !== null ? forceState : !isCurrentlyCompleted;
@@ -835,22 +793,17 @@
             renderDocuments();
         }
 
-        // 8. 진행률 UI 업데이트
         function updateProgressUI() {
             const total = SAFETY_DOCUMENTS.length;
             const completed = state.completedIds.length;
             const percent = Math.round((completed / total) * 100);
 
-            headerProgressText.textContent = `${percent}%`;
-            trackerFraction.textContent = `${completed} / ${total}건 완료`;
-            trackerProgressBar.style.width = `${percent}%`;
+            headerProgressText.textContent = `${percent}\%`; trackerFraction.textContent = `${completed} / ${total}건 완료`; trackerProgressBar.style.width = `${percent}%`;
         }
 
-        // 9. 서류 목록 필터링 및 렌더링
         function renderDocuments() {
             const query = state.searchQuery.trim().toLowerCase();
 
-            // 필터링 수행
             const filteredDocs = SAFETY_DOCUMENTS.filter(doc => {
                 const matchesCategory = state.selectedCategory === 'all' || doc.category === state.selectedCategory;
                 const matchesIncomplete = !state.onlyIncomplete || !state.completedIds.includes(doc.id);
@@ -873,7 +826,6 @@
                 emptyState.classList.add('hidden');
             }
 
-            // 표시할 카테고리 순서 결정
             const categoriesToRender = state.selectedCategory === 'all' 
                 ? ['daily', 'weekly', 'monthly', 'quarterly_annual'] 
                 : [state.selectedCategory];
@@ -888,7 +840,6 @@
                 const sectionEl = document.createElement('section');
                 sectionEl.className = 'space-y-4';
                 sectionEl.innerHTML = `
-                    <!-- 섹션 타이틀 헤더 -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
                         <div class="flex items-start sm:items-center gap-3">
                             <div class="p-2 rounded-xl border ${meta.accentColor} shrink-0 mt-0.5 sm:mt-0">
@@ -906,7 +857,6 @@
                         </div>
                     </div>
 
-                    <!-- 서류 카드 그리드 -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-5">
                         ${docsInCat.map(doc => createDocumentCardHTML(doc)).join('')}
                     </div>
@@ -915,272 +865,12 @@
                 documentsContainer.appendChild(sectionEl);
             });
 
-            // 아이콘 재생성
             lucide.createIcons();
         }
 
-        // 10. 개별 서류 카드 HTML 생성
         function createDocumentCardHTML(doc) {
             const isCompleted = state.completedIds.includes(doc.id);
             const badgeClass = getBadgeStyle(doc.badgeType);
 
             return `
-                <article class="group relative bg-white rounded-2xl border ${isCompleted ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200 hover:border-brand-300'} p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-                    <div>
-                        <!-- 상단: 상태 배지 + 양식코드 + 완료 체크박스 -->
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${badgeClass}">
-                                    ${doc.badge}
-                                </span>
-                                <span class="text-xs font-mono text-slate-400">${doc.code}</span>
-                            </div>
-
-                            <!-- 완료 체크 버튼 -->
-                            <button 
-                                onclick="toggleDocumentComplete('${doc.id}')" 
-                                title="${isCompleted ? '완료 취소' : '작성 완료 체크'}"
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
-                                    isCompleted 
-                                        ? 'bg-brand-600 text-white shadow-sm' 
-                                        : 'bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-700'
-                                }"
-                            >
-                                <i data-lucide="${isCompleted ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
-                                <span>${isCompleted ? '완료됨' : '점검체크'}</span>
-                            </button>
-                        </div>
-
-                        <!-- 제목 및 설명 -->
-                        <h4 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors mb-1.5">
-                            ${doc.title}
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                            ${doc.description}
-                        </p>
-                    </div>
-
-                    <!-- 하단: 법적근거 & 미리보기/다운로드 버튼 -->
-                    <div class="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-1.5 text-xs text-slate-500 truncate">
-                            <i data-lucide="scale" class="w-3.5 h-3.5 text-brand-500 shrink-0"></i>
-                            <span class="truncate" title="${doc.law}">${doc.law}</span>
-                        </div>
-
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button 
-                                onclick="openDocumentModal('${doc.id}')" 
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white border border-brand-200 hover:border-brand-600 transition-all"
-                            >
-                                <i data-lucide="file-text" class="w-4 h-4"></i>
-                                <span>양식 미리보기 / 작성</span>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // 11. 모달 열기 및 양식 데이터 바인딩
-        function openDocumentModal(docId) {
-            const doc = SAFETY_DOCUMENTS.find(d => d.id === docId);
-            if (!doc) return;
-
-            state.activeModalDocId = docId;
-
-            // 오늘 날짜 기본 세팅
-            const today = new Date().toISOString().split('T')[0];
-
-            modalCategoryBadge.textContent = doc.categoryName;
-            modalTitle.textContent = doc.title;
-            docFormCode.textContent = `양식번호: ${doc.code}`;
-            docSheetTitle.textContent = doc.title;
-            docLawRef.textContent = `관련근거: ${doc.law}`;
-            docInputDate.value = today;
-            docInputDept.value = doc.defaultDept;
-
-            // 점검 항목 테이블 렌더링
-            docChecklistTbody.innerHTML = doc.checklist.map((item, idx) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="border border-slate-400 px-3 py-2.5 text-center font-medium text-slate-600">${idx + 1}</td>
-                    <td class="border border-slate-400 px-3 py-2.5 text-slate-800">${item}</td>
-                    <td class="border border-slate-400 px-2 py-2.5 text-center">
-                        <div class="inline-flex items-center gap-2 text-xs">
-                            <label class="inline-flex items-center gap-1 cursor-pointer">
-                                <input type="radio" name="chk-${idx}" checked class="text-brand-600 focus:ring-brand-500"> 양호
-                            </label>
-                            <label class="inline-flex items-center gap-1 cursor-pointer text-rose-600">
-                                <input type="radio" name="chk-${idx}" class="text-rose-600 focus:ring-rose-500"> 불량
-                            </label>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-
-            // 완료 체크박스 동기화
-            modalCompleteCheckbox.checked = state.completedIds.includes(doc.id);
-
-            docModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            lucide.createIcons({ root: docModal });
-        }
-
-        // 12. 모달 닫기
-        function closeDocumentModal() {
-            docModal.classList.add('hidden');
-            document.body.style.overflow = '';
-            state.activeModalDocId = null;
-        }
-
-        // 13. 표준양식 파일 다운로드 시뮬레이션 (작성된 내용을 HTML 문서로 즉시 저장)
-        function downloadCurrentForm() {
-            const doc = SAFETY_DOCUMENTS.find(d => d.id === state.activeModalDocId);
-            if (!doc) return;
-
-            const printableContent = document.getElementById('printable-doc-area').innerHTML;
-            const fullHtml = `<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<title>${doc.title} (${doc.code})</title>
-<script src="https://cdn.tailwindcss.com"><\/script>
-</head>
-<body class="p-8 bg-white text-slate-900">
-<div class="max-w-3xl mx-auto border border-slate-400 p-8">
-${printableContent}
-</div>
-</body>
-</html>`;
-
-            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${doc.code}_${doc.title.replace(/\s+/g, '_')}.html`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast(`'${doc.title}' 표준양식 파일이 다운로드되었습니다.`, 'success');
-        }
-
-        // 14. 이벤트 리스너 등록
-        // 카테고리 탭 전환
-        categoryTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                categoryTabs.forEach(t => {
-                    t.classList.remove('active', 'bg-brand-600', 'text-white', 'shadow-sm', 'shadow-brand-600/20');
-                    t.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
-                    const badge = t.querySelector('.count-badge');
-                    if (badge) {
-                        badge.classList.remove('bg-white/20', 'text-white');
-                        badge.classList.add('bg-slate-100', 'text-slate-600');
-                    }
-                });
-
-                tab.classList.add('active', 'bg-brand-600', 'text-white', 'shadow-sm', 'shadow-brand-600/20');
-                tab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
-                const activeBadge = tab.querySelector('.count-badge');
-                if (activeBadge) {
-                    activeBadge.classList.add('bg-white/20', 'text-white');
-                    activeBadge.classList.remove('bg-slate-100', 'text-slate-600');
-                }
-
-                state.selectedCategory = tab.dataset.category;
-                renderDocuments();
-            });
-        });
-
-        // 실시간 검색
-        searchInput.addEventListener('input', (e) => {
-            state.searchQuery = e.target.value;
-            if (state.searchQuery.trim().length > 0) {
-                clearSearchBtn.classList.remove('hidden');
-            } else {
-                clearSearchBtn.classList.add('hidden');
-            }
-            renderDocuments();
-        });
-
-        // 검색어 초기화
-        clearSearchBtn.addEventListener('click', () => {
-            state.searchQuery = '';
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            renderDocuments();
-        });
-
-        // 미완료 서류만 보기 토글
-        filterIncompleteBtn.addEventListener('click', () => {
-            state.onlyIncomplete = !state.onlyIncomplete;
-            if (state.onlyIncomplete) {
-                filterIncompleteBtn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
-                filterIncompleteBtn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
-                filterIncompleteBtn.querySelector('i').classList.remove('text-brand-600');
-                filterIncompleteBtn.querySelector('i').classList.add('text-white');
-            } else {
-                filterIncompleteBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
-                filterIncompleteBtn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
-                filterIncompleteBtn.querySelector('i').classList.add('text-brand-600');
-                filterIncompleteBtn.querySelector('i').classList.remove('text-white');
-            }
-            renderDocuments();
-        });
-
-        // 점검 트래커 초기화
-        resetTrackerBtn.addEventListener('click', () => {
-            if (state.completedIds.length === 0) {
-                showToast('초기화할 완료 내역이 없습니다.');
-                return;
-            }
-            state.completedIds = [];
-            localStorage.setItem('safety_completed_docs', JSON.stringify([]));
-            updateProgressUI();
-            renderDocuments();
-            showToast('모든 서류의 점검 완료 상태가 초기화되었습니다.');
-        });
-
-        // 검색 결과 없음 시 전체 보기 버튼
-        emptyResetBtn.addEventListener('click', () => {
-            state.searchQuery = '';
-            state.onlyIncomplete = false;
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            
-            filterIncompleteBtn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
-            filterIncompleteBtn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
-            
-            // 전체 탭 클릭 트리거
-            document.querySelector('.tab-btn[data-category="all"]').click();
-        });
-
-        // 모달 닫기 및 내부 액션
-        closeModalBtn.addEventListener('click', closeDocumentModal);
-        modalBackdrop.addEventListener('click', closeDocumentModal);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !docModal.classList.contains('hidden')) {
-                closeDocumentModal();
-            }
-        });
-
-        modalCompleteCheckbox.addEventListener('change', (e) => {
-            if (state.activeModalDocId) {
-                toggleDocumentComplete(state.activeModalDocId, e.target.checked);
-            }
-        });
-
-        modalPrintBtn.addEventListener('click', () => {
-            window.print();
-        });
-
-        modalDownloadBtn.addEventListener('click', downloadCurrentForm);
-
-        // 15. 초기 실행
-        window.addEventListener('DOMContentLoaded', () => {
-            updateProgressUI();
-            renderDocuments();
-        });
-    </script>
-</body>
-</html>
+                <article class="group relative bg-white rounded-2xl border ${isCompleted ? 'border-brand-300 bg-brand-50/20' : 'border-slate-200 hover:border-brand-300'} p-5 shadow-sm hover:shadow-md transition
